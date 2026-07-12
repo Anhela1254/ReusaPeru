@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cómo funciona - Reusa Perú</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#1f1b15",secondary:"#8c4e37","on-secondary":"#ffffff","inverse-surface":"#343029",outline:"#727972","on-error-container":"#93000a","secondary-fixed-dim":"#ffb59b","outline-variant":"#c2c8c0","surface-container-lowest":"#ffffff","on-secondary-fixed":"#380d00",surface:"#fff8f3","secondary-fixed":"#ffdbcf","tertiary-fixed":"#ece2c9","on-tertiary-container":"#bab19a","surface-variant":"#eae1d7",background:"#fff8f3","tertiary-container":"#4a4432",primary:"#163422",tertiary:"#332e1d","on-primary-fixed-variant":"#2f4d39","on-surface":"#1f1b15","surface-container":"#f6ece3","on-secondary-container":"#793f29","error-container":"#ffdad6","surface-dim":"#e1d9cf",error:"#ba1a1a","on-surface-variant":"#424843","inverse-primary":"#adcfb4","surface-container-highest":"#eae1d7","on-tertiary-fixed-variant":"#4c4634","on-secondary-fixed-variant":"#6f3722","secondary-container":"#feae91","primary-fixed":"#c8ebd0","on-tertiary-fixed":"#201b0c","on-primary-container":"#99baa1","surface-tint":"#466550","surface-container-high":"#f0e7dd","tertiary-fixed-dim":"#cfc6ae","surface-container-low":"#fbf2e8","surface-bright":"#fff8f3","on-primary-fixed":"#022110","on-error":"#ffffff","inverse-on-surface":"#f8efe5","primary-fixed-dim":"#adcfb4","on-tertiary":"#ffffff","on-primary":"#ffffff","primary-container":"#2d4b37"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"margin-mobile":"16px","margin-desktop":"40px",base:"8px",gutter:"24px","container-max":"1280px"},fontFamily:{"headline-md":['"Source Serif 4"'],"body-lg":["Hanken Grotesk"],"label-sm":["Hanken Grotesk"],"label-md":["Hanken Grotesk"],"headline-lg":['"Source Serif 4"'],"body-md":["Hanken Grotesk"],"headline-xl-mobile":['"Source Serif 4"'],"headline-xl":['"Source Serif 4"']},fontSize:{"headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"label-sm":["12px",{lineHeight:"16px",fontWeight:"500"}],"label-md":["14px",{lineHeight:"20px",letterSpacing:"0.05em",fontWeight:"600"}],"headline-lg":["32px",{lineHeight:"40px",fontWeight:"600"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-xl-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-xl":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}]}}}}
+</script>
+<style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .step-line::after { content: ''; position: absolute; top: 50%; left: 100%; width: 100%; height: 1px; background-color: #c2c8c0; z-index: 0; }
+    #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 10px; }
+    .toast { background-color: #163422; color: #ffffff; padding: 12px 24px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transform: translateX(120%); transition: transform 0.3s ease-in-out; font-family: 'Hanken Grotesk', sans-serif; font-weight: 500; }
+    .toast.show { transform: translateX(0); }
+</style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+<div id="toast-container"></div>
+<!-- TopNavBar -->
+<nav class="w-full top-0 border-b border-outline-variant dark:border-outline bg-background dark:bg-background z-50 sticky">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4">
+<a href="index.html" class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Reusa Perú</a>
+<div class="hidden md:flex items-center space-x-8">
+<a href="kit_detalle.html" class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-body-md text-body-md cursor-pointer">Cajas</a>
+<a href="index.html" class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary font-body-md text-body-md cursor-pointer">Cómo funciona</a>
+<a href="comunidad.html" class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors font-body-md text-body-md cursor-pointer">Comunidad</a>
+</div>
+<a href="micuenta.html" class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all cursor-pointer">
+    My Account
+</a>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div class="z-10">
+<span class="text-secondary font-label-md text-label-md uppercase tracking-widest mb-4 block">El Camino Consciente</span>
+<h1 class="font-headline-xl text-headline-xl text-primary mb-6">Tu ritual de consumo sostenible empieza aquí.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-8">
+    Hemos diseñado un sistema circular que elimina el desperdicio sin sacrificar la comodidad. Descubre cómo transformamos tu hogar en un espacio de impacto positivo.
+</p>
+<div class="flex gap-4">
+<button onclick="showToast('¡Iniciando registro!')" class="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md text-label-md transition-transform hover:scale-[1.02]">
+    Comenzar ahora
+</button>
+<a href="kit_detalle.html" class="border border-primary text-primary px-8 py-4 rounded-lg font-label-md text-label-md hover:bg-primary-container hover:text-white transition-colors">
+    Ver Planes
+</a>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square rounded-full overflow-hidden border border-outline-variant p-8 bg-surface-container">
+<img class="w-full h-full object-cover rounded-full shadow-sm" data-alt="A serene, high-end photograph of a minimalist wooden living room with soft, warm morning sunlight. A person is gently opening a clean, biodegradable cardboard box on a light-colored jute rug." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbbfZ7vjHMeAjkf3_Khbjb9gle-fEy4km17e2lE8QQIs62IJ3ErwCqfWsx8KIFtlkHf92aEAvRrrmN0aoCv7fGcX5ote3VKTvJ_ymhMOsJiRfyJNJok_XKiHiO9t2VWwUVdc_GrVmcRPBJ14e24694fX-ppX6Z96oJswh2H07yJqjUjSF-Uik9Td0LxtYh0YWuX9LU-Y-MZI2PVkwfbfKQwSJbqHCl105o9dpIACT4qJz-3vgs1OXC4dhy3XJBEir1kVOEad8GcrHl"/>
+</div>
+<div class="absolute -bottom-4 -left-4 bg-secondary-container p-6 rounded-xl shadow-lg border border-outline-variant max-w-[200px]">
+<span class="material-symbols-outlined text-on-secondary-container text-4xl block mb-2" data-icon="eco">eco</span>
+<p class="text-on-secondary-container font-label-md text-label-md">100% libre de plásticos de un solo uso.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Process Steps -->
+<section class="py-24 bg-surface-container-low px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-20">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Un proceso simple, un impacto real</h2>
+<div class="w-24 h-1 bg-secondary mx-auto rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="group bg-surface p-8 rounded-xl border border-outline-variant hover:border-primary transition-all duration-300 flex flex-col items-center text-center cursor-pointer" onclick="showToast('Paso 01: Suscríbete')">
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">subscriptions</span>
+</div>
+<span class="text-secondary font-label-sm text-label-sm mb-2 block">Paso 01</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Suscríbete</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Elige el plan que mejor se adapte a tu ritmo de vida: Mensual, Bimestral o Trimestral.</p>
+</div>
+<div class="group bg-surface p-8 rounded-xl border border-outline-variant hover:border-primary transition-all duration-300 flex flex-col items-center text-center cursor-pointer" onclick="showToast('Paso 02: Tus preferencias')">
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">checklist</span>
+</div>
+<span class="text-secondary font-label-sm text-label-sm mb-2 block">Paso 02</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Tus preferencias</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Personaliza los productos de higiene y limpieza que necesitas. Selecciona aromas y texturas.</p>
+</div>
+<div class="group bg-surface p-8 rounded-xl border border-outline-variant hover:border-primary transition-all duration-300 flex flex-col items-center text-center cursor-pointer" onclick="showToast('Paso 03: Recibe tu Caja')">
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">package_2</span>
+</div>
+<span class="text-secondary font-label-sm text-label-sm mb-2 block">Paso 03</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Recibe tu Caja Reusa</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Llevamos tu caja biodegradable hasta tu puerta con envases reutilizables y etiquetas compostables.</p>
+</div>
+<div class="group bg-surface p-8 rounded-xl border border-outline-variant hover:border-primary transition-all duration-300 flex flex-col items-center text-center cursor-pointer" onclick="showToast('Paso 04: Devuelve envases')">
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-3xl">recycling</span>
+</div>
+<span class="text-secondary font-label-sm text-label-sm mb-2 block">Paso 04 (Opcional)</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-3">Devuelve envases</h3>
+<p class="text-on-surface-variant font-body-md text-body-md">Recolectamos tus envases vacíos en la siguiente entrega para sanitizarlos y reusarlos.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Environmental Impact Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-primary">
+<div class="max-w-container-max mx-auto text-white">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="order-2 md:order-1">
+<div class="grid grid-cols-2 gap-6">
+<div class="bg-primary-container p-8 rounded-xl border border-white/10 flex flex-col items-center text-center">
+<span class="text-headline-xl font-headline-xl mb-2">12kg</span>
+<span class="font-label-md text-label-md text-on-primary-container">Plástico ahorrado por año</span>
+</div>
+<div class="bg-primary-container p-8 rounded-xl border border-white/10 flex flex-col items-center text-center">
+<span class="text-headline-xl font-headline-xl mb-2">100%</span>
+<span class="font-label-md text-label-md text-on-primary-container">Ingredientes Naturales</span>
+</div>
+<div class="bg-primary-container p-8 rounded-xl border border-white/10 flex flex-col items-center text-center">
+<span class="text-headline-xl font-headline-xl mb-2">50+</span>
+<span class="font-label-md text-label-md text-on-primary-container">Aliados locales</span>
+</div>
+<div class="bg-primary-container p-8 rounded-xl border border-white/10 flex flex-col items-center text-center">
+<span class="text-headline-xl font-headline-xl mb-2">0%</span>
+<span class="font-label-md text-label-md text-on-primary-container">Huella de Carbono</span>
+</div>
+</div>
+</div>
+<div class="order-1 md:order-2">
+<h2 class="font-headline-lg text-headline-lg mb-6">Tu impacto medible.</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container mb-8">
+    Cada caja entregada es una declaración de principios. En Reusa Perú, no solo te vendemos productos; te ofrecemos una herramienta para reducir activamente la contaminación en nuestras costas y ciudades.
+</p>
+<div class="flex items-center gap-4 bg-white/5 p-4 rounded-lg border border-white/10">
+<span class="material-symbols-outlined text-4xl text-on-primary-container">nature_people</span>
+<p class="font-body-md text-body-md text-on-primary-container italic">"Ser parte de la comunidad Reusa me ha permitido ahorrar tiempo y saber que estoy haciendo lo correcto por el planeta." — Mariana R.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop">
+<div class="max-w-4xl mx-auto bg-surface-container rounded-3xl p-12 text-center border border-outline-variant relative overflow-hidden">
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-secondary/10 rounded-full"></div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6 relative z-10">¿Listo para transformar tu hogar?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 relative z-10">
+    Únete a los más de 2,000 peruanos que ya están reduciendo su huella ambiental con Reusa Perú.
+</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
+<a href="kit_detalle.html" class="bg-primary text-on-primary px-10 py-5 rounded-lg font-label-md text-label-md hover:scale-[1.02] transition-transform shadow-sm">
+    Elegir mi Plan
+</a>
+<button onclick="showToast('Conectando con un experto...')" class="bg-white text-primary border border-outline-variant px-10 py-5 rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors">
+    Hablar con un experto
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container dark:bg-surface-container-highest">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter max-w-container-max mx-auto px-margin-desktop py-12">
+<div>
+<span class="font-headline-md text-headline-md text-primary dark:text-on-primary-container block mb-4">Reusa Perú</span>
+<p class="text-on-surface-variant font-body-md text-body-md pr-8">
+    Curaduría de productos esenciales para un estilo de vida consciente y regenerativo en todo el Perú.
+</p>
+</div>
+<div class="flex flex-col space-y-4">
+<h4 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-2">Explorar</h4>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-secondary transition-colors duration-200" href="preguntas_frecuentes.html">Sostenibilidad</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-secondary transition-colors duration-200" href="preguntas_frecuentes.html">Privacidad</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-secondary transition-colors duration-200" href="preguntas_frecuentes.html">Términos</a>
+<a class="text-on-surface-variant font-body-md text-body-md hover:text-secondary transition-colors duration-200" href="preguntas_frecuentes.html">Contacto</a>
+</div>
+<div class="flex flex-col space-y-6">
+<h4 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-2">Newsletter</h4>
+<div class="flex gap-2">
+<input class="bg-white border-b border-outline-variant focus:border-primary outline-none py-2 px-4 flex-grow font-body-md text-body-md" placeholder="Tu email" type="email" id="emailInput"/>
+<button onclick="showToast('¡Suscrito correctamente!')" class="bg-primary text-on-primary p-2 rounded-lg">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">camera_alt</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors">alternate_email</span>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 py-6 text-center">
+<p class="text-on-surface-variant font-label-sm text-label-sm">© 2024 Reusa Perú. Sostenibilidad hecha simple.</p>
+</div>
+</footer>
+<script>
+    function showToast(message) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast'; toast.innerText = message;
+        container.appendChild(toast);
+        setTimeout(() => { toast.classList.add('show'); }, 10);
+        setTimeout(() => { toast.classList.remove('show'); setTimeout(() => { container.removeChild(toast); }, 300); }, 3000);
+    }
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+            }
+        });
+    }, observerOptions);
+    document.querySelectorAll('.group').forEach(el => {
+        el.style.opacity = "0"; el.style.transform = "translateY(20px)"; el.style.transition = "all 0.6s cubic-bezier(0.22, 1, 0.36, 1)";
+        observer.observe(el);
+    });
+</script>
+</body></html>

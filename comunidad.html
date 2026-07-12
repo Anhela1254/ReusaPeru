@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Comunidad | Reusa Perú</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .impact-card:hover .icon-bounce { transform: translateY(-4px); }
+    .transition-all { transition-property: all; }
+    #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 10px; }
+    .toast { background-color: #163422; color: #ffffff; padding: 12px 24px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transform: translateX(120%); transition: transform 0.3s ease-in-out; font-family: 'Hanken Grotesk', sans-serif; font-weight: 500; }
+    .toast.show { transform: translateX(0); }
+</style>
+<script id="tailwind-config">
+    tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-background":"#1f1b15",secondary:"#8c4e37","on-secondary":"#ffffff","inverse-surface":"#343029",outline:"#727972","on-error-container":"#93000a","secondary-fixed-dim":"#ffb59b","outline-variant":"#c2c8c0","surface-container-lowest":"#ffffff","on-secondary-fixed":"#380d00",surface:"#fff8f3","secondary-fixed":"#ffdbcf","tertiary-fixed":"#ece2c9","on-tertiary-container":"#bab19a","surface-variant":"#eae1d7",background:"#fff8f3","tertiary-container":"#4a4432",primary:"#163422",tertiary:"#332e1d","on-primary-fixed-variant":"#2f4d39","on-surface":"#1f1b15","surface-container":"#f6ece3","on-secondary-container":"#793f29","error-container":"#ffdad6","surface-dim":"#e1d9cf",error:"#ba1a1a","on-surface-variant":"#424843","inverse-primary":"#adcfb4","surface-container-highest":"#eae1d7","on-tertiary-fixed-variant":"#4c4634","on-secondary-fixed-variant":"#6f3722","secondary-container":"#feae91","primary-fixed":"#c8ebd0","on-tertiary-fixed":"#201b0c","on-primary-container":"#99baa1","surface-tint":"#466550","surface-container-high":"#f0e7dd","tertiary-fixed-dim":"#cfc6ae","surface-container-low":"#fbf2e8","surface-bright":"#fff8f3","on-primary-fixed":"#022110","on-error":"#ffffff","inverse-on-surface":"#f8efe5","primary-fixed-dim":"#adcfb4","on-tertiary":"#ffffff","on-primary":"#ffffff","primary-container":"#2d4b37"},borderRadius:{DEFAULT:"0.125rem",lg:"0.25rem",xl:"0.5rem",full:"0.75rem"},spacing:{"margin-mobile":"16px","margin-desktop":"40px",base:"8px",gutter:"24px","container-max":"1280px"},fontFamily:{"headline-md":['"Source Serif 4"'],"body-lg":["Hanken Grotesk"],"label-sm":["Hanken Grotesk"],"label-md":["Hanken Grotesk"],"headline-lg":['"Source Serif 4"'],"body-md":["Hanken Grotesk"],"headline-xl-mobile":['"Source Serif 4"'],"headline-xl":['"Source Serif 4"']},fontSize:{"headline-md":["24px",{lineHeight:"32px",fontWeight:"600"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"label-sm":["12px",{lineHeight:"16px",fontWeight:"500"}],"label-md":["14px",{lineHeight:"20px",letterSpacing:"0.05em",fontWeight:"600"}],"headline-lg":["32px",{lineHeight:"40px",fontWeight:"600"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"headline-xl-mobile":["32px",{lineHeight:"40px",letterSpacing:"-0.01em",fontWeight:"700"}],"headline-xl":["48px",{lineHeight:"56px",letterSpacing:"-0.02em",fontWeight:"700"}]}}}}
+</script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div id="toast-container"></div>
+<header class="w-full top-0 border-b border-outline-variant bg-background z-50 sticky">
+<nav class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop py-4">
+<a href="index.html" class="font-headline-md text-headline-md font-bold text-primary">Reusa Perú</a>
+<div class="hidden md:flex gap-8 items-center">
+<a href="kit_detalle.html" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Cajas</a>
+<a href="index.html" class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Cómo funciona</a>
+<a href="comunidad.html" class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary cursor-pointer">Comunidad</a>
+</div>
+<div class="flex items-center gap-4">
+<a href="micuenta.html" class="font-body-md text-body-md text-primary hover:text-secondary transition-colors font-bold cursor-pointer">My Account</a>
+</div>
+</nav>
+</header>
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section class="py-16 md:py-24 bg-surface-container">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div>
+<span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-4 block">Nuestro Impacto Colectivo</span>
+<h1 class="font-headline-xl text-headline-xl mb-6 leading-tight">Cambiando el mañana, <span class="text-primary italic">juntos hoy.</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-lg">
+    Cada Caja Reusa entregada es un paso más hacia un Perú más limpio. Mira lo que hemos logrado como comunidad en el último año.
+</p>
+<div class="flex flex-wrap gap-4">
+<button onclick="showToast('¡Iniciando tu registro en la comunidad!')" class="px-8 py-4 bg-primary text-on-primary font-label-md text-label-md rounded-lg hover:opacity-90 transition-all">Únete a la Causa</button>
+<button onclick="showToast('Cargando estadísticas...')" class="px-8 py-4 border border-primary text-primary font-label-md text-label-md rounded-lg hover:bg-primary-fixed transition-all">Ver Estadísticas</button>
+</div>
+</div>
+<!-- Bento Grid Impact Cards -->
+<div class="grid grid-cols-2 gap-4">
+<div class="impact-card bg-surface p-8 rounded-xl border border-outline-variant flex flex-col justify-between h-48 transition-all hover:shadow-sm">
+<span class="material-symbols-outlined text-primary text-4xl icon-bounce" style="font-variation-settings: 'FILL' 1;">forest</span>
+<div>
+<div class="font-headline-md text-headline-md text-primary">12,450</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Árboles Plantados</div>
+</div>
+</div>
+<div class="impact-card bg-surface p-8 rounded-xl border border-outline-variant flex flex-col justify-between h-48 transition-all hover:shadow-sm">
+<span class="material-symbols-outlined text-secondary text-4xl icon-bounce" style="font-variation-settings: 'FILL' 1;">recycling</span>
+<div>
+<div class="font-headline-md text-headline-md text-secondary">8.2 Ton</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Plástico Evitado</div>
+</div>
+</div>
+<div class="impact-card bg-primary-container p-8 rounded-xl flex flex-col justify-between h-48 md:col-span-2 transition-all">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-on-primary-container text-4xl" style="font-variation-settings: 'FILL' 1;">groups</span>
+<div class="bg-on-primary-container text-primary-container text-[10px] font-bold px-2 py-1 rounded-full uppercase">En Crecimiento</div>
+</div>
+<div>
+<div class="font-headline-md text-headline-md text-on-primary-container">+5,000 Miembros</div>
+<div class="font-label-sm text-label-sm text-on-primary-container opacity-80">Hogares peruanos comprometidos con el residuo cero.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Blog Section -->
+<section class="py-20 md:py-32">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Historias &amp; Guías</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Aprende nuevas formas de cuidar nuestro entorno.</p>
+</div>
+<a class="hidden md:flex items-center gap-2 text-primary font-label-md text-label-md hover:underline" href="#" onclick="showToast('Cargando el blog completo...')">
+    Explorar Blog <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<article class="group cursor-pointer" onclick="showToast('Abriendo: Cómo compostar en casa')">
+<div class="relative aspect-[4/3] overflow-hidden rounded-xl mb-6">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBvC_bi3Anr25-bRzPlRvqT-u3WKuJrTVQMN4Wqtp4xp4IlqrxsytUsxkpP9KfNzKkk9hezrOsJdOwZMM42OmBFe03Xci1HvvUIlLV6yhhqnv3wTwX8GYtkOhWtwtds0nZJE9HFTv_aW1f4PeeE9K42tTZKB0SqEuvNNq5fZ77iXZYJ-gnLQrYXAQ3m7RmHHcCUWdmkaC7BGJ3zFxN-gCYkFK_OJ9XRHLIoN7riAU6diOmXoINT11rzKNtddNZE1O9KlKV2kmkaVePD')"></div>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full"><span class="font-label-sm text-label-sm text-primary">Guía Principiante</span></div>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 group-hover:text-secondary transition-colors">Cómo compostar en casa: Guía paso a paso</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">Reduce tus desechos a la mitad convirtiendo tus restos orgánicos en oro negro para tus plantas.</p>
+<div class="flex items-center gap-2 font-label-md text-label-md text-primary"><span>Leer más</span><span class="material-symbols-outlined text-sm">trending_flat</span></div>
+</article>
+<article class="group cursor-pointer" onclick="showToast('Abriendo: Vivir sin plástico en Lima')">
+<div class="relative aspect-[4/3] overflow-hidden rounded-xl mb-6">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDPe_e5L2oRUxvObnM5WGh1oANtWnDlUzUCE5Bh8dZ_ah5Mkt2ueSo8iQ-mWh0iemJgabkWuBrzB1obuAGde1ENaaNL7BDwUG6FKVzNGVo1QU-AKJVNMkIRY8GEcsitVjHP0M7UkLcExV6Hvk1RpHid4_Juwtv8aUlaP-jtW_PURMV1irRE69yGW4hiv9HLjC-rp4pVnQrPxaw24hdpb5dvxcYal85Y_o5ULz5uxRICp6YvdPYsWydAzCryp66q1Tvy9VgK-JEdEctu')"></div>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full"><span class="font-label-sm text-label-sm text-primary">Estilo de Vida</span></div>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 group-hover:text-secondary transition-colors">Vivir sin plástico en Lima: ¿Es posible?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">Descubre los mercados locales y hábitos que te ayudarán a eliminar el plástico de un solo uso en la capital.</p>
+<div class="flex items-center gap-2 font-label-md text-label-md text-primary"><span>Leer más</span><span class="material-symbols-outlined text-sm">trending_flat</span></div>
+</article>
+<article class="group cursor-pointer" onclick="showToast('Abriendo: Entrevista huertos urbanos')">
+<div class="relative aspect-[4/3] overflow-hidden rounded-xl mb-6">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBYR5e9ACrTQlzgg0xHtmEP759QerB9Lms2veHfwGJULYJUMyMDcZdxnZJnUFwj4yxNOnGJr2WgQAZapLQE9yKmedOCCd_PV-dqhJ4SEP89ZzIaroCIeVcyrRhcgk-RW-pPD9-bvA56XDXDLpVVi-dZZJdbn9eeVST97liW33WPvmlOAmK7jWa3liXE_TxhFfDobBUwol0iGq2Az3_oovE_Xbrs7Ww0prnW2Ek7bylD87OvH8xT_BySZdyMQmqIbidNRrF-gnvFGO8a')"></div>
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full"><span class="font-label-sm text-label-sm text-primary">Comunidad</span></div>
+</div>
+<h3 class="font-headline-md text-headline-md mb-3 group-hover:text-secondary transition-colors">Entrevista: El poder de los huertos urbanos</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 line-clamp-2">Conversamos con fundadores de iniciativas locales sobre el impacto social de cultivar en la ciudad.</p>
+<div class="flex items-center gap-2 font-label-md text-label-md text-primary"><span>Leer más</span><span class="material-symbols-outlined text-sm">trending_flat</span></div>
+</article>
+</div>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="py-20 bg-surface-container-low overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Voces de Cambio</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Nuestros miembros comparten por qué eligieron una suscripción con propósito.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="bg-surface p-8 rounded-xl border border-outline-variant flex flex-col gap-6 relative">
+<span class="material-symbols-outlined text-primary-fixed-dim text-6xl absolute top-4 right-4 opacity-30 select-none">format_quote</span>
+<p class="font-body-md text-body-md italic text-on-surface z-10">"Caja Reusa ha cambiado la forma en que mi familia consume. Ya no nos preocupamos por elegir el producto menos dañino, ellos ya hicieron ese trabajo."</p>
+<div class="flex items-center gap-4 mt-auto">
+<div class="w-12 h-12 rounded-full bg-cover bg-center border border-primary-fixed" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuApj9dWXzt5xDkwUUUWRPrGPgllUZKLcF7j_kThFUcsFG9X6hOXz4QNPv19BO1l7qxZPPehn-655hk7yaqe3rSpp_4JbFD37KjWB_hixFlmmjmjv_KxZSthd13vE20Gip1xR7Md-Ri52kzltzuhcp103f0bNDdgpIj8y10ak5bbXCPwdgT5BlwCpT8fU_JxaUN2jtjx48GT3KK78PpHtGDqdVqaP1V3L2FVoRlw6QRNyO_fmwyVbK30Tm4lF0LAPar7Vj9ayT8X7c0D')"></div>
+<div><div class="font-label-md text-label-md text-primary">Camila R.</div><div class="font-label-sm text-label-sm text-on-surface-variant">Miembro desde 2022</div></div>
+</div>
+</div>
+<div class="bg-surface p-8 rounded-xl border border-outline-variant flex flex-col gap-6 relative">
+<span class="material-symbols-outlined text-primary-fixed-dim text-6xl absolute top-4 right-4 opacity-30 select-none">format_quote</span>
+<p class="font-body-md text-body-md italic text-on-surface z-10">"Me encanta descubrir marcas peruanas que antes no conocía. Cada caja se siente como un regalo para mí y para el planeta."</p>
+<div class="flex items-center gap-4 mt-auto">
+<div class="w-12 h-12 rounded-full bg-cover bg-center border border-primary-fixed" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBMynYSb2yy_yIbM7O-tcEfk4PaS3UYmJDOFVfdhgYoznemx7qaS01LVkeC9gFBa2uJnKr-msLJzUW_xkHOYK7b_8lDyBnWYNsAgNpJnswD5s_R_tmCcJUEmADZd3yLRAGxG5VHNJvud3FNOPuzrisrWZJgSohZozY-EvwXeOEV-ZjEG_PxV8KalwM5dpmvbN5OiSOtjtLgxjRnnI2-FZpgSbMc_dHUKMYmJ6uocrxBSZ67kCyg3ds1QrFfGxfqL_UiE9KK87FaM5eP')"></div>
+<div><div class="font-label-md text-label-md text-primary">Sebastián M.</div><div class="font-label-sm text-label-sm text-on-surface-variant">Lima, Miraflores</div></div>
+</div>
+</div>
+<div class="bg-surface p-8 rounded-xl border border-outline-variant flex flex-col gap-6 relative">
+<span class="material-symbols-outlined text-primary-fixed-dim text-6xl absolute top-4 right-4 opacity-30 select-none">format_quote</span>
+<p class="font-body-md text-body-md italic text-on-surface z-10">"La calidad de los productos es premium. Es una prueba de que vivir de forma sustentable no significa sacrificar el buen diseño o la eficacia."</p>
+<div class="flex items-center gap-4 mt-auto">
+<div class="w-12 h-12 rounded-full bg-cover bg-center border border-primary-fixed" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA_0bWGt1qhSmWb_3WZWZc5A5l-N8NcAvHBeEjrgToSW7RTuLNTmHxd3v-RtH6cXtYskhOiLAtr7MB1tybro1NfcvcF3HIBugRnONmkqHz_7wgqxfqm41hJhQojaQRTa8HN1ptTFxd09Xyl4QATrfUgd7ZBYG-9BxXKQcNcuCVqLQ29bDXqjiguhCSRUzcCI5OKM28xO5j4dymp9W-P8Nl6BINqRPEUR42CMyaSp-Wt1yFkJMEN9u2-3jWGYrIrFVMz9uqJx8c1xGXI')"></div>
+<div><div class="font-label-md text-label-md text-primary">Valeria T.</div><div class="font-label-sm text-label-sm text-on-surface-variant">Fundadora de 'Verde Vida'</div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<section class="py-24 text-center">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="bg-primary p-12 md:p-20 rounded-3xl relative overflow-hidden">
+<h2 class="font-headline-xl text-headline-xl text-on-primary mb-6">¿Listo para ser parte del cambio?</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container max-w-xl mx-auto mb-10">Suscríbete hoy y empieza a recibir lo mejor de la sustentabilidad peruana directamente en tu puerta.</p>
+<button onclick="showToast('¡Iniciando tu suscripción!')" class="px-10 py-5 bg-on-primary text-primary font-bold rounded-lg hover:bg-primary-fixed transition-colors">Empezar mi suscripción</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container dark:bg-surface-container-highest">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter max-w-container-max mx-auto px-margin-desktop py-12">
+<div class="flex flex-col gap-4">
+<div class="font-headline-md text-headline-md text-primary">Reusa Perú</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs">© 2024 Reusa Perú. Sostenibilidad hecha simple.</p>
+</div>
+<div class="flex flex-col gap-2">
+<h4 class="font-label-md text-label-md text-primary mb-2">Compañía</h4>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="preguntas_frecuentes.html">Sostenibilidad</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="preguntas_frecuentes.html">Privacidad</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-secondary transition-colors" href="preguntas_frecuentes.html">Contacto</a>
+</div>
+</div>
+</footer>
+<script>
+    function showToast(message) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast'; toast.innerText = message;
+        container.appendChild(toast);
+        setTimeout(() => { toast.classList.add('show'); }, 10);
+        setTimeout(() => { toast.classList.remove('show'); setTimeout(() => { container.removeChild(toast); }, 300); }, 3000);
+    }
+    function animateCounter(el, target) {
+        let current = 0; const duration = 2000; const step = target / (duration / 16);
+        const update = () => { current += step; if (current < target) { el.textContent = Math.floor(current).toLocaleString(); requestAnimationFrame(update); } else { el.textContent = target.toLocaleString(); } };
+        update();
+    }
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) { const counterEl = entry.target.querySelector('.font-headline-md'); if(counterEl && !counterEl.dataset.animated) { const val = parseFloat(counterEl.textContent.replace(',', '')); if(!isNaN(val)) { animateCounter(counterEl, val); counterEl.dataset.animated = "true"; } } } });
+    });
+    document.querySelectorAll('.impact-card').forEach(card => counterObserver.observe(card));
+</script>
+</body></html>
